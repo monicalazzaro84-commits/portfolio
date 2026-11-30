@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Assembla il portfolio pubblicabile in portfolio/dist:
+#   /            -> sito portfolio (portfolio/site)
+#   /demo/<nome> -> demo statiche dei progetti del Gruppo A
+# Uso: bash scripts/build.sh   (dalla cartella portfolio)
+set -euo pipefail
+
+PORTFOLIO="$(cd "$(dirname "$0")/.." && pwd)"
+PROGETTI="$(cd "$PORTFOLIO/.." && pwd)"
+OUT="$PORTFOLIO/dist"
+
+rm -rf "$OUT"
+mkdir -p "$OUT/demo"
+cp -r "$PORTFOLIO/site/." "$OUT/"
+
+echo "→ To-Do App (statica)"
+mkdir -p "$OUT/demo/todo-app"
+cp -r "$PROGETTI/todo-app/"{index.html,script.js,style.css,icons} "$OUT/demo/todo-app/"
+
+echo "→ Jammo (mockup a file unico)"
+mkdir -p "$OUT/demo/jammo"
+cp "$PROGETTI/pizzerie/mockup/index.html" "$OUT/demo/jammo/index.html"
+
+echo "→ EuroStats (build Vite, senza chiave API: usa i dati di riserva)"
+( cd "$PROGETTI/eurostats" && env -u VITE_API_FOOTBALL_KEY npx vite build --base=./ --outDir "$OUT/demo/eurostats" --emptyOutDir >/dev/null )
+
+echo "→ Pip il Pinguino (build Vite + TypeScript)"
+( cd "$PROGETTI/pip-il-pinguino" && npx tsc && npx vite build --outDir "$OUT/demo/pip" --emptyOutDir >/dev/null )
+
+echo "→ Humus Basket (copia + adattamento a concept dimostrativo)"
+mkdir -p "$OUT/demo/humus-basket"
+( cd "$PROGETTI/humus-basket-sito" && cp -r *.html assets robots.txt "$OUT/demo/humus-basket/" )
+python3 -I "$PORTFOLIO/scripts/concept_humus.py" "$OUT/demo/humus-basket"
+
+touch "$OUT/.nojekyll"
+echo "✓ Portfolio pronto in $OUT"

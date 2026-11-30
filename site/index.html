@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monica Lazzaro · Portfolio</title>
+<meta name="description" content="Portfolio di Monica Lazzaro: web app, giochi e prodotti digitali da provare subito, anche dal telefono.">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Monica Lazzaro · Portfolio">
+<meta property="og:description" content="Web app, giochi e prodotti digitali da provare subito, anche dal telefono.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero wrap">
+  <p class="eyebrow">Portfolio · sviluppo web</p>
+  <h1>Ciao, sono <span class="accent">Monica Lazzaro</span>.</h1>
+  <!-- DA COMPLETARE: una o due frasi su di te, con parole tue -->
+  <p class="lead">Progetto e sviluppo web app dall'idea alla demo funzionante: analisi del problema, interfaccia pensata per il telefono, frontend e backend.</p>
+  <nav class="hero-links" aria-label="Collegamenti principali">
+    <a class="btn btn-primary" href="#progetti">Guarda i progetti</a>
+    <a class="btn" href="https://github.com/monicalazzaro84-commits" rel="me noopener" target="_blank">GitHub</a>
+    <!-- DA COMPLETARE: <a class="btn" href="https://www.linkedin.com/in/...">LinkedIn</a> -->
+    <!-- DA COMPLETARE: <a class="btn" href="mailto:...">Scrivimi</a> -->
+  </nav>
+</header>
+
+<main>
+  <section id="progetti" class="wrap" aria-labelledby="t-demo">
+    <div class="section-head">
+      <h2 id="t-demo">Da provare subito</h2>
+      <p>Si aprono nel browser, anche dal telefono. Niente da installare, niente account.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="demo/pip/" aria-label="Apri la demo di Pip il Pinguino"><img src="img/pip.webp" alt="Schermata del gioco: un pinguino su scogliere ghiacciate" loading="lazy" width="390" height="260"></a>
+        <div class="card-body">
+          <div class="tags"><span>Gioco</span><span>TypeScript</span><span>Phaser 3</span></div>
+          <h3>Pip il Pinguino</h3>
+          <p>Platform 2D con livelli disegnati in ASCII, nuoto con fondale e ossigeno, camera che segue anche in verticale e comandi touch per giocare dal telefono.</p>
+          <p class="status">In sviluppo: 2 livelli giocabili</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="demo/pip/">Gioca</a>
+            <a class="btn" href="https://github.com/monicalazzaro84-commits/pip-il-pinguino" target="_blank" rel="noopener">Codice</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="demo/jammo/" aria-label="Apri la demo di Jammo"><img src="img/jammo.webp" alt="Schermata di Jammo: prenotazione guidata di un tavolo in pizzeria" loading="lazy" width="390" height="260"></a>
+        <div class="card-body">
+          <div class="tags"><span>Prodotto</span><span>UX</span><span>HTML · CSS · JS</span></div>
+          <h3>Jammo</h3>
+          <p>Prenotazioni tavoli e ordini d'asporto per pizzerie, al posto del blocco di carta. Tre viste sullo stesso archivio: banco, cucina e cliente, con l'attesa stimata sul carico reale del forno.</p>
+          <details>
+            <summary>Come ci ho lavorato</summary>
+            <p><strong>Problema.</strong> Al banco si interrompe il lavoro per rispondere al telefono e scrivere prenotazioni su un foglio unico appeso in cucina, difficile da correggere.</p>
+            <p><strong>Metodo.</strong> Specifica in 8 blocchi (problema, ruoli, requisiti, vincoli, flussi, dati) e poi un mockup navigabile ad alta fedeltà.</p>
+            <p><strong>Sfida.</strong> Stimare l'attesa dell'asporto quando prenotazioni e ordini usano lo stesso forno: la regola incrocia le fasce orarie con gli ordini già accettati e la converte in minuti sui parametri del locale.</p>
+          </details>
+          <div class="actions">
+            <a class="btn btn-primary" href="demo/jammo/">Prova la demo</a>
+            <a class="btn" href="https://github.com/monicalazzaro84-commits/jammo" target="_blank" rel="noopener">Specifica</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="demo/eurostats/" aria-label="Apri la demo di EuroStats"><img src="img/eurostats.webp" alt="Schermata di EuroStats: cruscotto con grafici del campionato" loading="lazy" width="390" height="260"></a>
+        <div class="card-body">
+          <div class="tags"><span>Dashboard</span><span>React</span><span>Recharts</span></div>
+          <h3>EuroStats</h3>
+          <p>Classifiche dei cinque principali campionati europei affiancate a un archivio partite personale, con grafici di confronto e stima di gol attesi e probabilità di risultato.</p>
+          <details>
+            <summary>Come ci ho lavorato</summary>
+            <p><strong>Sfida.</strong> Passare dai dati scritti nel codice alla classifica live senza rompere l'app: moduli separati per chiamata e normalizzazione, cache per campionato, annullamento della richiesta al cambio e ritorno automatico ai dati locali se l'API non risponde.</p>
+            <p>Nella demo pubblica la classifica usa i dati di riserva; l'archivio partite resta salvato nel browser.</p>
+          </details>
+          <div class="actions">
+            <a class="btn btn-primary" href="demo/eurostats/">Apri la dashboard</a>
+            <a class="btn" href="https://github.com/monicalazzaro84-commits/eurostats" target="_blank" rel="noopener">Codice</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="demo/humus-basket/" aria-label="Apri il concept del sito Humus Basket"><img src="img/humus-basket.webp" alt="Home page del sito di una società di basket" loading="lazy" width="390" height="260"></a>
+        <div class="card-body">
+          <div class="tags"><span>Sito vetrina</span><span>SEO</span><span>HTML · CSS</span></div>
+          <h3>Humus Basket — redesign</h3>
+          <p>Concept di nuovo sito per una società sportiva: analisi del sito esistente, piano dei contenuti, struttura mobile-first, dati strutturati e testi pensati per le ricerche locali.</p>
+          <p class="status">Concept non ufficiale, a scopo dimostrativo</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="demo/humus-basket/">Apri il sito</a>
+            <a class="btn" href="https://github.com/monicalazzaro84-commits/humus-basket-sito" target="_blank" rel="noopener">Codice</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="demo/todo-app/" aria-label="Apri la demo della To-Do App"><img src="img/todo-app.webp" alt="Schermata della To-Do App con un elenco di attività" loading="lazy" width="390" height="260"></a>
+        <div class="card-body">
+          <div class="tags"><span>Web app</span><span>JavaScript</span><span>Zero dipendenze</span></div>
+          <h3>To-Do App</h3>
+          <p>Attività con scadenza, priorità e categoria, ricerca, filtri, riordino ed esportazione CSV. Tutto in JavaScript puro, con i dati salvati nel browser.</p>
+          <p class="status">Ne esiste anche una versione full-stack, più sotto</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="demo/todo-app/">Prova l'app</a>
+            <a class="btn" href="https://github.com/monicalazzaro84-commits/todo-app" target="_blank" rel="noopener">Codice</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-next">
+    <div class="section-head">
+      <h2 id="t-next">Full-stack, demo in arrivo</h2>
+      <p>Progetti con backend e database: le demo online sono in preparazione.</p>
+    </div>
+    <ul class="list">
+      <li>
+        <h3>Bottega Nova <span class="pill">MERN</span></h3>
+        <p>E-commerce completo: catalogo con ricerca e filtri, carrello, codici sconto, checkout, tracciamento ordini, recensioni e area di gestione con cruscotto. Verificato con 46 controlli end-to-end in un browser reale.</p>
+      </li>
+      <li>
+        <h3>To-Do full-stack con AI <span class="pill">React · Express · MongoDB</span></h3>
+        <p>Account, sincronizzazione in tempo reale tra dispositivi, uso offline, promemoria email e un assistente che scompone un obiettivo in sottoattività, con quota mensile protetta da aggiornamenti atomici.</p>
+      </li>
+      <li>
+        <h3>App Meteo Pro <span class="pill">React · PWA</span></h3>
+        <p>Previsioni, mappa meteo, vento e mare, foto della città e notifiche, installabile sul telefono come app.</p>
+      </li>
+      <li>
+        <h3>Humus Card <span class="pill">React · Node · SQLite</span></h3>
+        <p>Tessera fedeltà per i tifosi: QR personale scansionato all'ingresso, punti, premi degli sponsor con codici monouso, promemoria push. Rotte di scansione messe in sicurezza lato server.</p>
+      </li>
+      <li>
+        <h3>Case management <span class="pill">TypeScript · PostgreSQL · OIDC</span></h3>
+        <p>Modulo di gestione casi investigativi: permessi RBAC + ABAC, audit append-only con oscuramento dei dati personali, grafo delle relazioni, allegati su object storage.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>Questo sito è statico, leggero e pensato per il telefono. <a href="https://github.com/monicalazzaro84-commits/portfolio" target="_blank" rel="noopener">Codice del portfolio</a></p>
+</footer>
+
+</body>
+</html>
