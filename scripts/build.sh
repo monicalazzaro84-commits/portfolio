@@ -26,6 +26,7 @@ echo "→ EuroStats (build Vite, senza chiave API: usa i dati di riserva)"
 
 echo "→ Pip il Pinguino (build Vite + TypeScript)"
 ( cd "$PROGETTI/pip-il-pinguino" && npx tsc && npx vite build --outDir "$OUT/demo/pip" --emptyOutDir >/dev/null )
+python3 "$PORTFOLIO/scripts/ottimizza_pip.py" "$OUT/demo/pip"
 
 echo "→ Humus Basket (copia + adattamento a concept dimostrativo)"
 mkdir -p "$OUT/demo/humus-basket"

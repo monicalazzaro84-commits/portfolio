@@ -41,6 +41,7 @@ jobs:
         with: { node-version: 22 }
       - name: Dipendenze
         run: |
+          pip install --quiet pillow
           (cd eurostats && npm ci)
           (cd pip-il-pinguino && npm ci)
       - name: Build
