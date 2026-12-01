@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Sorgente dell'immagine di copertina (site/og.png, 1200×630) usata nelle
+     anteprime dei link su LinkedIn, WhatsApp, Facebook. Per rigenerarla si
+     apre questa pagina a 1200×630 e se ne fa uno screenshot. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0F1013; color: #F1ECE4; font-family: "DM Sans", sans-serif; position: relative; }
+  .grana { position: absolute; inset: 0; opacity: .07; }
+  .bagliore { position: absolute; right: -120px; top: -60px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(255,159,107,.22), rgba(255,159,107,0) 62%); }
+  .testo { position: absolute; left: 80px; top: 60px; width: 600px; }
+  .logo { display: block; margin-bottom: 40px; }
+  .occhiello { font-size: 18px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: #A29C93; margin: 0 0 22px; }
+  h1 { margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -.03em; }
+  h1 em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.42em; line-height: .8; letter-spacing: 0; color: #FF9F6B; }
+  .nome { position: absolute; left: 80px; bottom: 64px; display: flex; align-items: center; gap: 18px; font-size: 26px; font-weight: 700; }
+  .nome span { color: #A29C93; font-weight: 500; }
+  .pallino { width: 12px; height: 12px; border-radius: 50%; background: #7FE0C3; box-shadow: 0 0 14px rgba(127,224,195,.7); }
+  .timbro { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); width: 400px; height: 400px; }
+  .timbro .anello { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #2A2B31; }
+  .timbro .satellite { position: absolute; left: 50%; top: -10px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #7FE0C3; transform-origin: 10px 210px; transform: rotate(52deg); }
+  .timbro svg.scritta { position: absolute; left: 40px; top: 40px; }
+  .timbro .disco { position: absolute; left: 118px; top: 118px; width: 164px; height: 164px; border-radius: 50%; background: #FF9F6B; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(255,159,107,.35); }
+  .lavori { position: absolute; right: 70px; bottom: 52px; font-size: 17px; color: #A29C93; text-align: right; }
+  .lavori b { color: #F1ECE4; font-weight: 700; }
+</style>
+</head>
+<body>
+  <svg class="grana" width="1200" height="630"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+  <div class="bagliore"></div>
+
+  <div class="testo">
+    <svg class="logo" width="87" height="60" viewBox="0 0 58 40"><path d="M4 34 V8 L18 26 L32 8 V34 H52" fill="none" stroke="#F1ECE4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="34" r="3.5" fill="#FF9F6B"/></svg>
+    <p class="occhiello">Web designer · sviluppatrice junior</p>
+    <h1>Interfacce che si muovono con <em>grazia.</em></h1>
+  </div>
+
+  <div class="nome"><i class="pallino"></i>Monica Lazzaro <span>· Pordenone</span></div>
+
+  <div class="timbro">
+    <div class="anello"></div>
+    <div class="satellite"></div>
+    <svg class="scritta" viewBox="0 0 112 112" width="320" height="320"><defs><path id="c" d="M56 56 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs><text font-family="Syne, sans-serif" font-size="9.6" font-weight="700" letter-spacing="3" fill="#A29C93"><textPath href="#c">MONICA LAZZARO · WEB DESIGN · </textPath></text></svg>
+    <div class="disco"><svg width="104" height="72" viewBox="0 0 58 40"><path d="M4 34 V8 L18 26 L32 8 V34 H52" fill="none" stroke="#1A0F08" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <p class="lavori">Demo da provare: <b>Pip · Jammo · EuroStats · BasketPass</b></p>
+</body>
+</html>
