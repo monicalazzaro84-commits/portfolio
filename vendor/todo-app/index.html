@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La Mia Lista di Cose da Fare</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="todo-container">
+<header class="app-header">
+<h1>📝 La Mia Lista di Cose da Fare</h1>
+<button id="themeBtn" class="icon-btn" type="button" aria-label="Cambia tema" title="Modalità chiara/scura">🌙</button>
+</header>
+<form id="taskForm" class="task-form" autocomplete="off">
+<input
+type="text"
+id="taskInput"
+placeholder="Inserisci una nuova attività"
+aria-label="Nuova attività"
+maxlength="200"
+/>
+<div class="task-meta">
+<label>
+<span>Scadenza</span>
+<input type="date" id="dueInput" aria-label="Data di scadenza" />
+</label>
+<label>
+<span>Priorità</span>
+<select id="priorityInput" aria-label="Priorità">
+<option value="bassa">🟢 Bassa</option>
+<option value="media" selected>🟡 Media</option>
+<option value="alta">🔴 Alta</option>
+</select>
+</label>
+<label>
+<span>Categoria</span>
+<select id="categoryInput" aria-label="Categoria">
+<option value="personale" selected>Personale</option>
+<option value="lavoro">Lavoro</option>
+<option value="studio">Studio</option>
+</select>
+</label>
+</div>
+<button type="submit" id="addBtn" class="primary-btn">➕ Aggiungi Attività</button>
+<p id="formMsg" class="form-msg" role="alert"></p>
+</form>
+<div class="search-row">
+<input type="search" id="searchInput" placeholder="🔍 Cerca attività…" aria-label="Cerca attività" />
+<select id="categoryFilter" aria-label="Filtra per categoria">
+<option value="tutte">Tutte le categorie</option>
+<option value="personale">Personale</option>
+<option value="lavoro">Lavoro</option>
+<option value="studio">Studio</option>
+</select>
+<select id="sortSelect" aria-label="Ordina attività">
+<option value="manuale" selected>↕️ Ordine manuale</option>
+<option value="az">🔤 A → Z</option>
+<option value="za">🔤 Z → A</option>
+</select>
+</div>
+<nav class="filters" role="tablist" aria-label="Filtra attività">
+<button class="filter-btn active" data-filter="tutte" role="tab" aria-selected="true">Tutte</button>
+<button class="filter-btn" data-filter="attive" role="tab" aria-selected="false">Attive</button>
+<button class="filter-btn" data-filter="completate" role="tab" aria-selected="false">Completate</button>
+</nav>
+<section class="stats" aria-live="polite">
+<div class="stat"><strong id="statTotal">0</strong><span>Totali</span></div>
+<div class="stat"><strong id="statActive">0</strong><span>Attive</span></div>
+<div class="stat"><strong id="statDone">0</strong><span>Completate</span></div>
+<div class="stat"><strong id="statLate">0</strong><span>In ritardo</span></div>
+<div class="progress" title="Percentuale completata">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</section>
+<ul id="taskList" class="task-list"></ul>
+<p id="emptyState" class="empty-state">Nessuna attività da mostrare. Inizia aggiungendone una! ✨</p>
+<footer class="app-footer">
+<button type="button" id="exportBtn" class="ghost-btn">📤 Esporta CSV</button>
+<button type="button" id="clearDoneBtn" class="ghost-btn danger">🧹 Elimina completate</button>
+<button type="button" id="deleteAllBtn" class="ghost-btn danger">🗑️ Elimina tutte</button>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

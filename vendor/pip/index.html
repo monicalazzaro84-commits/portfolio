@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Pip il Pinguino</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #111;
+        height: 100dvh;
+        touch-action: none;
+        overscroll-behavior: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #app {
+        line-height: 0;
+      }
+      #rotate-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #0a0a0a;
+        color: #fff;
+        z-index: 9999;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+      #rotate-overlay .icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+      }
+      /* Il `pointer: coarse` non e' un dettaglio: senza, una qualsiasi finestra
+         di browser piu' alta che larga su PC copriva il gioco con l'invito a
+         ruotare il telefono, cioe' un'istruzione impossibile da eseguire da
+         desktop. L'overlay ha senso solo dove lo schermo si puo' davvero
+         girare; su PC il gioco si adatta da solo (Phaser.Scale.FIT). Stessa
+         condizione usata in src/systems/orientation.ts. */
+      @media (orientation: portrait) and (pointer: coarse) {
+        #rotate-overlay { display: flex; }
+        #app { display: none; }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DojvfCDy.js"></script>
+  </head>
+  <body>
+    <div id="rotate-overlay">
+      <div class="icon">📱↻</div>
+      <p>Ruota il telefono in orizzontale<br />per giocare a Pip il Pinguino</p>
+    </div>
+    <div id="app"></div>
+  </body>
+</html>

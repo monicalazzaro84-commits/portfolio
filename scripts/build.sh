@@ -1,51 +1,80 @@
 #!/usr/bin/env bash
 # Assembla il portfolio pubblicabile in portfolio/dist:
 #   /            -> sito portfolio (portfolio/site)
-#   /demo/<nome> -> demo statiche dei progetti del Gruppo A
+#   /demo/<nome> -> demo dei progetti, già pronte in portfolio/vendor/<nome>
+#
+# Il codice delle app è in repository privati: online si pubblicano solo le
+# demo già compilate (e compresse) salvate in vendor/. Su questo computer, se
+# le cartelle dei progetti ci sono, le demo vengono prima ricostruite e la
+# copia in vendor/ aggiornata: poi va salvata con un commit.
+#
 # Uso: bash scripts/build.sh   (dalla cartella portfolio)
 set -euo pipefail
 
 PORTFOLIO="$(cd "$(dirname "$0")/.." && pwd)"
 PROGETTI="$(cd "$PORTFOLIO/.." && pwd)"
+VENDOR="$PORTFOLIO/vendor"
 OUT="$PORTFOLIO/dist"
 
+# Svuota vendor/<nome> e lo restituisce
+nuova() { rm -rf "$VENDOR/$1"; mkdir -p "$VENDOR/$1"; echo "$VENDOR/$1"; }
+comprimi() { node "$PORTFOLIO/scripts/comprimi.cjs" "$1"; }
+
+# --- 1. Ricostruzione delle demo (solo dove i progetti sono presenti) ---
+if [ -d "$PROGETTI/todo-app" ]; then
+  echo "→ To-Do App (statica, compressa)"
+  D=$(nuova todo-app)
+  cp -r "$PROGETTI/todo-app/"{index.html,script.js,style.css,icons} "$D/"
+  comprimi "$D"
+fi
+
+if [ -d "$PROGETTI/pizzerie" ]; then
+  echo "→ Jammo (mockup a file unico, compresso)"
+  D=$(nuova jammo)
+  cp "$PROGETTI/pizzerie/mockup/index.html" "$D/index.html"
+  comprimi "$D"
+fi
+
+if [ -d "$PROGETTI/eurostats" ]; then
+  echo "→ EuroStats (build Vite, senza chiave API: usa i dati di riserva)"
+  D=$(nuova eurostats)
+  ( cd "$PROGETTI/eurostats" && env -u VITE_API_FOOTBALL_KEY npx vite build --base=./ --outDir "$D" --emptyOutDir >/dev/null )
+fi
+
+if [ -d "$PROGETTI/pip-il-pinguino" ]; then
+  echo "→ Pip il Pinguino (build Vite + TypeScript)"
+  D=$(nuova pip)
+  ( cd "$PROGETTI/pip-il-pinguino" && npx tsc && npx vite build --outDir "$D" --emptyOutDir >/dev/null )
+  python3 "$PORTFOLIO/scripts/ottimizza_pip.py" "$D"
+fi
+
+if [ -d "$PROGETTI/humus-card/frontend" ]; then
+  echo "→ BasketPass (build React in modalità demo)"
+  ( cd "$PROGETTI/humus-card/frontend" && npm run build:demo >/dev/null )
+  D=$(nuova basketpass)
+  cp -r "$PROGETTI/humus-card/frontend/build/." "$D/"
+  rm -rf "$D/previews"   # pagine di prova interne, non servono alla demo
+fi
+
+if [ -d "$PROGETTI/humus-basket-sito" ]; then
+  echo "→ Humus Basket (concept dimostrativo, compresso)"
+  D=$(nuova humus-basket)
+  ( cd "$PROGETTI/humus-basket-sito" && cp -r *.html assets robots.txt "$D/" )
+  python3 -I "$PORTFOLIO/scripts/concept_humus.py" "$D"
+  comprimi "$D"
+fi
+
+# Nessuna demo deve portarsi dietro le mappe del sorgente
+find "$VENDOR" -name "*.map" -delete
+
+# --- 2. Assemblaggio ---
 rm -rf "$OUT"
 mkdir -p "$OUT/demo"
 cp -r "$PORTFOLIO/site/." "$OUT/"
-
-echo "→ To-Do App (statica)"
-mkdir -p "$OUT/demo/todo-app"
-cp -r "$PROGETTI/todo-app/"{index.html,script.js,style.css,icons} "$OUT/demo/todo-app/"
-
-echo "→ Jammo (mockup a file unico)"
-mkdir -p "$OUT/demo/jammo"
-cp "$PROGETTI/pizzerie/mockup/index.html" "$OUT/demo/jammo/index.html"
-
-echo "→ EuroStats (build Vite, senza chiave API: usa i dati di riserva)"
-( cd "$PROGETTI/eurostats" && env -u VITE_API_FOOTBALL_KEY npx vite build --base=./ --outDir "$OUT/demo/eurostats" --emptyOutDir >/dev/null )
-
-echo "→ Pip il Pinguino (build Vite + TypeScript)"
-( cd "$PROGETTI/pip-il-pinguino" && npx tsc && npx vite build --outDir "$OUT/demo/pip" --emptyOutDir >/dev/null )
-python3 "$PORTFOLIO/scripts/ottimizza_pip.py" "$OUT/demo/pip"
-
-echo "→ BasketPass (demo già compilata: il codice resta nel repository privato)"
-# Il codice di BasketPass non è pubblico. Se il progetto è su questo computer,
-# la demo viene ricompilata e la copia in vendor/basketpass aggiornata (da
-# salvare in un commit); altrimenti, come su GitHub, si usa quella copia.
-if [ -d "$PROGETTI/humus-card/frontend" ]; then
-  ( cd "$PROGETTI/humus-card/frontend" && npm run build:demo >/dev/null )
-  rm -rf "$PORTFOLIO/vendor/basketpass"
-  mkdir -p "$PORTFOLIO/vendor/basketpass"
-  cp -r "$PROGETTI/humus-card/frontend/build/." "$PORTFOLIO/vendor/basketpass/"
-  rm -rf "$PORTFOLIO/vendor/basketpass/previews"   # pagine di prova interne, non servono alla demo
-fi
-mkdir -p "$OUT/demo/basketpass"
-cp -r "$PORTFOLIO/vendor/basketpass/." "$OUT/demo/basketpass/"
-
-echo "→ Humus Basket (copia + adattamento a concept dimostrativo)"
-mkdir -p "$OUT/demo/humus-basket"
-( cd "$PROGETTI/humus-basket-sito" && cp -r *.html assets robots.txt "$OUT/demo/humus-basket/" )
-python3 -I "$PORTFOLIO/scripts/concept_humus.py" "$OUT/demo/humus-basket"
-
+for d in "$VENDOR"/*/; do
+  nome=$(basename "$d")
+  mkdir -p "$OUT/demo/$nome"
+  cp -r "$d." "$OUT/demo/$nome/"
+done
 touch "$OUT/.nojekyll"
-echo "✓ Portfolio pronto in $OUT"
+echo "✓ Portfolio pronto in $OUT ($(ls "$VENDOR" | wc -l) demo)"

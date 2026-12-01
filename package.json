@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-monica",
+  "private": true,
+  "description": "Strumenti per preparare le demo del portfolio (usati solo in locale)",
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

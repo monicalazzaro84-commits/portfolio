@@ -3,22 +3,21 @@
 Sito portfolio statico, pensato per il telefono, con le demo dei progetti da provare nel browser.
 
 - `site/` — la pagina del portfolio (HTML, CSS e un piccolo script per il carosello)
-- `vendor/basketpass/` — la demo di BasketPass già compilata: il codice dell'app è in un repository privato, qui c'è solo il risultato da pubblicare
-- `scripts/build.sh` — assembla in `dist/` il sito e le demo (`/demo/pip`, `/demo/jammo`, `/demo/eurostats`, `/demo/humus-basket`, `/demo/todo-app`) prendendo i progetti dalle cartelle sorelle
+- `vendor/<nome>/` — le demo già pronte da pubblicare. Il codice delle app è in repository **privati**: qui c'è solo il risultato compilato e compresso
+- `scripts/build.sh` — ricostruisce le demo dai progetti nelle cartelle sorelle (se ci sono) aggiornando `vendor/`, poi assembla tutto in `dist/`
+- `scripts/comprimi.cjs` — comprime JavaScript e CSS delle demo statiche (To-Do, Jammo, Humus Basket), così non si pubblica il sorgente leggibile
+- `scripts/ottimizza_pip.py` — converte in WebP gli sfondi di Pip
 - `scripts/concept_humus.py` — adatta la copia di Humus Basket a concept non ufficiale (banner, noindex, niente sezioni vuote)
-- `scripts/screenshots.cjs` — rifà le anteprime a larghezza telefono e segnala errori in console
 - `case-studies/` — testi dei casi studio
 
-## Pubblicazione
+## Aggiornare il sito
 
-`.github/workflows/pubblica.yml` ricostruisce e pubblica su GitHub Pages:
+1. Su questo computer: `npm install` (una volta sola, installa lo strumento di compressione), poi `bash scripts/build.sh`.
+   Ricostruisce le demo dagli ultimi file dei progetti e aggiorna `vendor/`.
+2. Commit e push di `site/` e `vendor/`.
+3. `.github/workflows/pubblica.yml` pubblica su GitHub Pages a ogni push su `main` (o a mano: **Actions → Pubblica portfolio → Run workflow**).
 
-- a ogni push su `main` di questo repo;
-- ogni notte alle 3 (UTC), così entrano anche i push fatti sui repo dei singoli progetti;
-- a mano: scheda **Actions → Pubblica portfolio → Run workflow**, oppure `gh workflow run pubblica.yml -R monicalazzaro84-commits/portfolio`.
-
-La build online usa l'ultimo commit di ogni progetto: le modifiche non salvate in commit restano solo in locale.
-Eccezione: **BasketPass**. Il suo codice è privato, quindi online si usa la copia in `vendor/basketpass`. Per aggiornarla: lancia `bash scripts/build.sh` su questo computer (ricompila la demo e aggiorna la copia), poi fai commit e push di `vendor/`.
+Su GitHub la build non legge i progetti: assembla solo `site/` e `vendor/`.
 
 ## In locale
 

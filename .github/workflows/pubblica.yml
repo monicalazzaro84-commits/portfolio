@@ -1,16 +1,13 @@
-# Costruisce il portfolio con l'ultima versione di ogni progetto e lo pubblica su GitHub Pages.
-# Parte: a ogni push su main, ogni notte (per raccogliere i push fatti sugli altri repo),
-# a mano dalla scheda Actions ("Run workflow") e su richiesta da un altro repo (repository_dispatch).
+# Pubblica il portfolio su GitHub Pages.
+# Il codice delle app è in repository privati: qui si assemblano solo il sito
+# e le demo già pronte in vendor/ (preparate in locale con scripts/build.sh).
+# Parte a ogni push su main o a mano dalla scheda Actions ("Run workflow").
 name: Pubblica portfolio
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
-  repository_dispatch:
-    types: [progetto-aggiornato]
 
 permissions:
   contents: read
@@ -27,24 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: portfolio }
-      - uses: actions/checkout@v4
-        with: { repository: monicalazzaro84-commits/todo-app, path: todo-app }
-      - uses: actions/checkout@v4
-        with: { repository: monicalazzaro84-commits/jammo, path: pizzerie }
-      - uses: actions/checkout@v4
-        with: { repository: monicalazzaro84-commits/eurostats, path: eurostats }
-      - uses: actions/checkout@v4
-        with: { repository: monicalazzaro84-commits/pip-il-pinguino, path: pip-il-pinguino }
-      - uses: actions/checkout@v4
-        with: { repository: monicalazzaro84-commits/humus-basket-sito, path: humus-basket-sito }
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - name: Dipendenze
-        run: |
-          pip install --quiet pillow
-          (cd eurostats && npm ci)
-          (cd pip-il-pinguino && npm ci)
-      - name: Build
+      - name: Assembla sito e demo
         run: bash portfolio/scripts/build.sh
       - uses: actions/upload-pages-artifact@v3
         with: { path: portfolio/dist }
