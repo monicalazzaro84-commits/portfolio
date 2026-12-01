@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Speaker portatile Cubo">
+  <rect width="800" height="800" fill="#E5EBE6"/>
+  <ellipse cx="400" cy="690" rx="200" ry="20" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(400 410) rotate(-9) scale(2.6) translate(-100 -100)">
+    <path d="M128 48a14 14 0 1 1 0 .1" fill="none" stroke="#B5894B" stroke-width="6"/>
+    <rect x="46" y="58" width="108" height="108" rx="26" fill="#22392F"/>
+    <circle cx="100" cy="112" r="34" fill="#4E6B5C"/>
+    <circle cx="100" cy="112" r="20" fill="#1C241F"/>
+    <circle cx="100" cy="112" r="6" fill="#8FA597"/>
+    <rect x="80" y="66" width="40" height="6" rx="3" fill="#8FA597"/>
+  </g>
+</svg>

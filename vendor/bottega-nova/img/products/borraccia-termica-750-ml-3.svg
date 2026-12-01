@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Borraccia termica 750 ml">
+  <rect width="800" height="800" fill="#E1E8E3"/>
+  <ellipse cx="400" cy="690" rx="200" ry="20" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(400 410) rotate(-9) scale(2.6) translate(-100 -100)">
+    <rect x="84" y="22" width="32" height="20" rx="6" fill="#1C241F"/>
+    <path d="M92 18a8 8 0 0 1 16 0" fill="none" stroke="#1C241F" stroke-width="5"/>
+    <path d="M78 42h44l6 18v100a14 14 0 0 1-14 14H86a14 14 0 0 1-14-14V60z" fill="#22392F"/>
+    <rect x="72" y="94" width="56" height="34" fill="#4E6B5C"/>
+    <rect x="78" y="62" width="8" height="90" rx="4" fill="#8FA597" opacity=".6"/>
+    <circle cx="100" cy="111" r="6" fill="#B5894B"/>
+  </g>
+</svg>

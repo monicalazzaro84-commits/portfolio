@@ -56,6 +56,13 @@ if [ -d "$PROGETTI/humus-card/frontend" ]; then
   rm -rf "$D/previews"   # pagine di prova interne, non servono alla demo
 fi
 
+if [ -d "$PROGETTI/ecommerce/client" ]; then
+  echo "→ Bottega Nova (build Vite in modalità demo, senza server)"
+  D=$(nuova bottega-nova)
+  ( cd "$PROGETTI/ecommerce/client" && npm run build:demo >/dev/null )
+  cp -r "$PROGETTI/ecommerce/client/dist-demo/." "$D/"
+fi
+
 if [ -d "$PROGETTI/humus-basket-sito" ]; then
   echo "→ Humus Basket (concept dimostrativo, compresso)"
   D=$(nuova humus-basket)

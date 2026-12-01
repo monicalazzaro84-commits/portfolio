@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Scarpe da trail Sentiero">
+  <rect width="800" height="800" fill="#E1E8E3"/>
+  
+  <g transform="translate(-20 -60) scale(3.6)">
+    <path d="M18 136v-24l40-10 24-36 28 16-6 22 36 12 34 14v6z" fill="#22392F"/>
+    <path d="M18 136h156v14a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#1C241F"/>
+    <path d="M28 156v6M48 156v6M68 156v6M88 156v6M108 156v6M128 156v6M148 156v6M164 156v6" stroke="#1C241F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M76 82l16 8M70 94l16 8" stroke="#F6F4EE" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 128h156" stroke="#B5894B" stroke-width="4"/>
+  </g>
+</svg>

@@ -355,8 +355,82 @@ h1, h2, h3, p { margin: 0; }
 .bp-conto .a { animation: bp-conto-a 6s steps(1) infinite; }
 .bp-conto .b { animation: bp-conto-b 6s steps(1) infinite; }
 
+/* Bottega Nova: la vetrina del negozio, un oggetto finisce nel carrello e
+   l'ordine compare nel cruscotto dell'amministratore (ciclo di 8 secondi) */
+.bn { --bn-verde: #22392F; --bn-ottone: #B5894B; --bn-carta: #FAFAF7; --bn-ink: #1C241F;
+  background: radial-gradient(70% 70% at 50% 45%, #2b463a, #17261f 75%); display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 56px); font-family: "Bricolage Grotesque", var(--testo); }
+.bn-negozio { position: relative; width: min(84%, 560px); background: var(--bn-carta); color: var(--bn-ink); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.bn-barra { display: flex; align-items: center; gap: 10px; }
+.bn-barra strong { font-weight: 800; font-size: 15px; letter-spacing: -.04em; }
+.bn-bollo { width: 16px; height: 16px; border-radius: 50%; background: var(--bn-verde); box-shadow: inset 0 0 0 3.5px var(--bn-carta); border: 1.5px solid var(--bn-verde); }
+.bn-cerca { flex: 1; height: 24px; border-radius: 999px; background: #EFEEE9; margin: 0 6px 0 14px; }
+.bn-borsa { position: relative; display: flex; }
+.bn-badge { position: absolute; right: -9px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--bn-ottone); color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; animation: bn-salta 8s ease-out infinite; }
+.bn-badge i { grid-area: 1 / 1; font-style: normal; }
+.bn-badge .a { animation: bn-prima 8s steps(1) infinite; }
+.bn-badge .b { opacity: 0; animation: bn-dopo 8s steps(1) infinite; }
+.bn-banner { position: relative; background: var(--bn-verde); color: #F3F1EA; border-radius: 18px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; min-height: 130px; overflow: hidden; }
+.bn-titolo { font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); line-height: .95; letter-spacing: -.045em; }
+.bn-tessere { position: relative; width: 150px; height: 110px; flex: none; }
+.bn-tessere img { position: absolute; width: 84px; height: 84px; border-radius: 16px; box-shadow: 0 5px 0 rgba(0, 0, 0, .15); }
+.bn-tessere .t1 { left: 0; top: 18px; transform: rotate(-8deg); animation: bn-dondola 8s ease-in-out infinite; }
+.bn-tessere .t2 { left: 62px; top: 4px; transform: rotate(6deg); animation: bn-dondola 8s ease-in-out -4s infinite; }
+.bn-bollino { position: absolute; right: 12px; bottom: 10px; width: 50px; height: 50px; border-radius: 50%; background: var(--bn-ottone); color: #fff; font-size: 9px; font-weight: 800; line-height: 1.05; display: grid; place-items: center; text-align: center; transform: rotate(12deg); }
+.bn-griglia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bn-scheda { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1; }
+.bn-scheda img { width: 100%; height: 100%; display: block; }
+.bn-prezzo { position: absolute; left: 7px; bottom: 7px; background: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; }
+.bn-piu { position: absolute; right: 7px; bottom: 7px; width: 24px; height: 24px; border-radius: 50%; background: var(--bn-verde); }
+.bn-piu::after { content: ""; position: absolute; inset: 7px; border: 2px solid #F3F1EA; border-top-width: 3px; border-radius: 2px 2px 3px 3px; }
+.bn-scelta .bn-piu { animation: bn-premi 8s ease-out infinite; }
+.bn-cursore { position: absolute; left: 88%; top: 96%; z-index: 3; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); animation: bn-cursore 8s cubic-bezier(.45, 0, .2, 1) infinite; }
+.bn-ordine { position: absolute; left: 50%; top: 46px; z-index: 2; display: flex; align-items: center; gap: 10px; background: var(--bn-ink); color: #F3F1EA; border-radius: 14px; padding: 10px 14px; font-size: 11px; line-height: 1.3; white-space: nowrap; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); opacity: 0; transform: translate(-50%, -12px); animation: bn-ordine 8s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+.bn-ordine strong { display: block; font-size: 13px; }
+.bn-spunta { width: 24px; height: 24px; border-radius: 50%; background: #2f6b4a; display: grid; place-items: center; flex: none; }
+.bn-cruscotto { display: none; width: clamp(210px, 22vw, 280px); background: #fff; color: var(--bn-ink); border-radius: 20px; padding: 16px; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); transform: rotate(2deg); }
+.bn-cr-testa { display: flex; justify-content: space-between; align-items: baseline; }
+.bn-cr-testa strong { font-weight: 800; font-size: 17px; letter-spacing: -.03em; }
+.bn-cr-testa span { font-size: 10px; color: #858b86; font-family: var(--testo); }
+.bn-cr-numeri { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bn-cr-numeri > span { border: 1px solid #E4E3DD; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; }
+.bn-cr-numeri small { font-size: 10px; color: #5c635e; font-family: var(--testo); }
+.bn-cr-numeri strong { font-weight: 800; font-size: 18px; }
+.bn-conto { display: grid; }
+.bn-conto i { grid-area: 1 / 1; font-style: normal; }
+.bn-conto .a { animation: bn-prima-2 8s steps(1) infinite; }
+.bn-conto .b { opacity: 0; color: #2f6b4a; animation: bn-dopo-2 8s steps(1) infinite; }
+.bn-cr-barre { height: 90px; display: flex; align-items: flex-end; gap: 6px; }
+.bn-cr-barre i { flex: 1; background: var(--bn-verde); border-radius: 4px 4px 0 0; }
+.bn-cr-barre .nuova { height: 62%; background: var(--bn-ottone); transform-origin: bottom; transform: scaleY(0); animation: bn-barra 8s cubic-bezier(.3, 1.3, .5, 1) infinite; }
+.bn-cr-riga { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-family: var(--testo); border-top: 1px solid #E4E3DD; padding-top: 10px; opacity: 0; animation: bn-riga 8s ease-out infinite; }
+.bn-cr-riga em { font-style: normal; font-weight: 700; color: #3d5f80; }
+@keyframes bn-cursore { 0%, 10% { left: 88%; top: 96%; opacity: 0; } 14% { opacity: 1; } 34% { left: 58%; top: 87%; transform: scale(1); } 37% { transform: scale(.82); } 40% { transform: scale(1); } 44%, 86% { left: 58%; top: 87%; opacity: 1; } 92%, 100% { left: 66%; top: 98%; opacity: 0; } }
+@keyframes bn-premi { 0%, 36% { background: var(--bn-verde); transform: none; } 38% { transform: scale(.8); } 42%, 94% { background: var(--bn-ottone); transform: none; } 100% { background: var(--bn-verde); } }
+@keyframes bn-salta { 0%, 39% { transform: none; } 42% { transform: scale(1.45); } 47%, 100% { transform: none; } }
+@keyframes bn-prima { 0%, 39% { opacity: 1; } 40%, 97% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes bn-dopo { 0%, 39% { opacity: 0; } 40%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes bn-ordine { 0%, 48% { opacity: 0; transform: translate(-50%, -12px) scale(.94); } 54%, 88% { opacity: 1; transform: translate(-50%, 0); } 94%, 100% { opacity: 0; transform: translate(-50%, 0); } }
+@keyframes bn-barra { 0%, 56% { transform: scaleY(0); } 64%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes bn-riga { 0%, 60% { opacity: 0; transform: translateY(6px); } 66%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes bn-prima-2 { 0%, 57% { opacity: 1; } 58%, 97% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes bn-dopo-2 { 0%, 57% { opacity: 0; } 58%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes bn-dondola { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@media (max-width: 759px) {
+  .bn-negozio { width: 88%; padding: 10px; gap: 9px; border-radius: 18px; }
+  .bn-banner { min-height: 104px; padding: 14px; }
+  .bn-titolo { font-size: 19px; }
+  .bn-tessere { width: 96px; height: 80px; }
+  .bn-tessere img { width: 58px; height: 58px; border-radius: 12px; }
+  .bn-tessere .t1 { top: 16px; }
+  .bn-tessere .t2 { left: 38px; top: 2px; }
+  .bn-bollino { display: none; }
+  .bn-barra strong { font-size: 13px; }
+}
+
 @media (min-width: 760px) {
   .bp-scanner { display: flex; }
+  .bn-cruscotto { display: flex; }
+  .bn-negozio { width: min(60%, 560px); }
   .comanda { display: flex; }
   .sito-testa nav { display: flex; }
   .cr-corpo { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
@@ -403,4 +477,8 @@ h1, h2, h3, p { margin: 0; }
   .pip .pinguino { left: 30%; }
   .conferma { opacity: 1; }
   .comanda-foglio { transform: none; }
+  .bn-ordine, .bn-cr-riga { opacity: 1; transform: translate(-50%, 0); }
+  .bn-cr-riga { transform: none; }
+  .bn-cr-barre .nuova { transform: none; }
+  .bn-cursore { display: none; }
 }

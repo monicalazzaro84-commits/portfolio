@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Il giardino di mezzanotte">
+  <rect width="800" height="800" fill="#EAE5DC"/>
+  <ellipse cx="400" cy="690" rx="200" ry="20" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(400 410) rotate(-9) scale(2.6) translate(-100 -100)">
+    <rect x="58" y="30" width="96" height="140" rx="6" fill="#22392F"/>
+    <rect x="58" y="30" width="12" height="140" fill="#1C241F" opacity=".25"/>
+    <rect x="62" y="166" width="88" height="10" rx="3" fill="#F6F4EE"/>
+    <circle cx="104" cy="88" r="20" fill="#B5894B"/><circle cx="114" cy="80" r="18" fill="#22392F"/>
+    <rect x="80" y="130" width="54" height="6" rx="3" fill="#B5894B"/>
+    <rect x="80" y="142" width="34" height="5" rx="2.5" fill="#B5894B" opacity=".7"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Auricolari sportivi Pulse">
+  <rect width="800" height="800" fill="#E5EBE6"/>
+  <ellipse cx="400" cy="665" rx="230" ry="22" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(110 95) scale(2.9)">
+    <path d="M58 70c-24 0-34 26-24 50" fill="none" stroke="#9EA49F" stroke-width="7" stroke-linecap="round"/>
+    <path d="M142 70c24 0 34 26 24 50" fill="none" stroke="#9EA49F" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="66" cy="96" r="26" fill="#22392F"/>
+    <circle cx="134" cy="96" r="26" fill="#22392F"/>
+    <circle cx="66" cy="96" r="11" fill="#1C241F"/>
+    <circle cx="134" cy="96" r="11" fill="#1C241F"/>
+    <rect x="58" y="118" width="16" height="34" rx="8" fill="#4E6B5C"/>
+    <rect x="126" y="118" width="16" height="34" rx="8" fill="#4E6B5C"/>
+    <circle cx="74" cy="86" r="3" fill="#B5894B"/>
+  </g>
+</svg>

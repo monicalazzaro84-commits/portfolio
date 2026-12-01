@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Lampada da tavolo Luce Calda">
+  <rect width="800" height="800" fill="#EDE9E1"/>
+  
+  <g transform="translate(-20 -60) scale(3.6)">
+    <path d="M66 40h68l22 56H44z" fill="#B5894B"/>
+    <ellipse cx="100" cy="96" rx="56" ry="6" fill="#D9BC8C"/>
+    <rect x="95" y="96" width="10" height="60" fill="#1C241F"/>
+    <rect x="62" y="154" width="76" height="14" rx="7" fill="#22392F"/>
+  </g>
+</svg>

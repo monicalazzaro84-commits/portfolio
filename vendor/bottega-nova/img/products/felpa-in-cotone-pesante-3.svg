@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Felpa in cotone pesante">
+  <rect width="800" height="800" fill="#E7E9E4"/>
+  <ellipse cx="400" cy="690" rx="200" ry="20" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(400 410) rotate(-9) scale(2.6) translate(-100 -100)">
+    <path d="M76 36l-46 24 14 44 18-8v76h76V96l18 8 14-44-46-24a26 26 0 0 1-48 0z" fill="#9C4A3C"/>
+    <path d="M76 36a26 26 0 0 0 48 0" fill="none" stroke="#1C241F" stroke-width="5" opacity=".35"/>
+    <rect x="62" y="160" width="76" height="12" fill="#1C241F" opacity=".25"/>
+    <rect x="78" y="112" width="44" height="26" rx="6" fill="#1C241F" opacity=".18"/>
+    <path d="M96 62v20M104 62v20" stroke="#F6F4EE" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Plaid in lana merino">
+  <rect width="800" height="800" fill="#EDE9E1"/>
+  <ellipse cx="400" cy="665" rx="230" ry="22" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(110 95) scale(2.9)">
+    <rect x="36" y="112" width="128" height="40" rx="10" fill="#4E6B5C"/>
+    <rect x="30" y="80" width="140" height="40" rx="10" fill="#22392F"/>
+    <rect x="40" y="52" width="120" height="36" rx="10" fill="#D9BC8C"/>
+    <path d="M40 66h120M40 76h120" stroke="#B5894B" stroke-width="3"/>
+    <path d="M30 96h140" stroke="#8FA597" stroke-width="3"/>
+    <path d="M44 152v10M56 152v10M68 152v10M80 152v10M92 152v10M104 152v10M116 152v10M128 152v10M140 152v10M152 152v10" stroke="#4E6B5C" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

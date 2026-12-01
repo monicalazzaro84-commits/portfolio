@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Set di coltelli Bosco">
+  <rect width="800" height="800" fill="#EDE9E1"/>
+  <ellipse cx="400" cy="665" rx="230" ry="22" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(110 95) scale(2.9)">
+    <path d="M58 64l10-30M84 60l6-32M110 62l2-30M134 66l-4-30" stroke="#C9CDC8" stroke-width="9" stroke-linecap="round"/>
+    <path d="M46 70h108l-12 96H58z" fill="#B5894B"/>
+    <path d="M46 70h108l-3 22H49z" fill="#D9BC8C"/>
+    <path d="M70 108h60" stroke="#F6F4EE" stroke-width="3" opacity=".6"/>
+  </g>
+</svg>

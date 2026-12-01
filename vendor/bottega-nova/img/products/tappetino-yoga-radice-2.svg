@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Tappetino yoga Radice">
+  <rect width="800" height="800" fill="#E1E8E3"/>
+  
+  <g transform="translate(-20 -60) scale(3.6)">
+    <rect x="30" y="122" width="150" height="34" rx="6" fill="#8FA597"/>
+    <circle cx="52" cy="104" r="40" fill="#4E6B5C"/>
+    <circle cx="52" cy="104" r="28" fill="#8FA597"/>
+    <circle cx="52" cy="104" r="16" fill="#4E6B5C"/>
+    <circle cx="52" cy="104" r="6" fill="#22392F"/>
+    <path d="M88 156h92" stroke="#4E6B5C" stroke-width="4"/>
+    <path d="M98 100c20-12 48-12 70 0" fill="none" stroke="#B5894B" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#22392f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="description"
+      content="Bottega Nova — pochi oggetti, tutti provati: elettronica, casa, sport, libri e moda."
+    />
+    <title>Bottega Nova</title>
+    <script>
+      // Applica il tema salvato prima del primo disegno, altrimenti chi ha scelto
+      // il tema scuro vede un lampo bianco a ogni caricamento.
+      (function () {
+        try {
+          var salvato = localStorage.getItem('bn_theme');
+          var scuro = salvato
+            ? salvato === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = scuro ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-N9Jc27SE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dfuc0xo7.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
