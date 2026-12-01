@@ -28,6 +28,11 @@ echo "→ Pip il Pinguino (build Vite + TypeScript)"
 ( cd "$PROGETTI/pip-il-pinguino" && npx tsc && npx vite build --outDir "$OUT/demo/pip" --emptyOutDir >/dev/null )
 python3 "$PORTFOLIO/scripts/ottimizza_pip.py" "$OUT/demo/pip"
 
+echo "→ BasketPass (build React in modalità demo, dati di prova nel browser)"
+( cd "$PROGETTI/humus-card/frontend" && npm run build:demo >/dev/null )
+mkdir -p "$OUT/demo/basketpass"
+cp -r "$PROGETTI/humus-card/frontend/build/." "$OUT/demo/basketpass/"
+
 echo "→ Humus Basket (copia + adattamento a concept dimostrativo)"
 mkdir -p "$OUT/demo/humus-basket"
 ( cd "$PROGETTI/humus-basket-sito" && cp -r *.html assets robots.txt "$OUT/demo/humus-basket/" )
