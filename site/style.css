@@ -79,7 +79,7 @@ h1, h2, h3, p { margin: 0; }
 .apertura { padding-top: clamp(28px, 6vw, 80px); }
 .apertura-griglia { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .occhiello { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--testo-3); margin-bottom: 22px; }
-.apertura h1 { font-family: var(--titoli); font-weight: 800; font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -.03em; max-width: 12ch; }
+.apertura h1 { font-family: var(--titoli); font-weight: 800; font-size: clamp(32px, 4.6vw, 66px); line-height: 1; letter-spacing: -.03em; max-width: 12ch; }
 .apertura h1 .corsivo { font-size: 1.45em; line-height: .85; color: var(--pesca); }
 .parola { display: inline-block; animation: parola .9s cubic-bezier(.2, .7, .2, 1) both; }
 .sottotitolo { margin-top: 30px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.65; color: var(--testo-2); max-width: 34em; }
