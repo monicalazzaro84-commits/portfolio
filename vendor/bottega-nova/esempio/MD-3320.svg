@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Berretto in lana a coste">
+  <rect width="800" height="800" fill="#E7E9E4"/>
+  <ellipse cx="400" cy="665" rx="230" ry="22" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(110 95) scale(2.9)">
+    <path d="M44 120c0-44 24-76 56-76s56 32 56 76z" fill="#B5894B"/>
+    <path d="M60 64v56M76 52v68M92 46v74M108 46v74M124 52v68M140 64v56" stroke="#D9BC8C" stroke-width="3" opacity=".7"/>
+    <rect x="36" y="116" width="128" height="34" rx="10" fill="#D9BC8C"/>
+    <path d="M52 116v34M68 116v34M84 116v34M100 116v34M116 116v34M132 116v34M148 116v34" stroke="#B5894B" stroke-width="3" opacity=".6"/>
+    <circle cx="100" cy="40" r="10" fill="#D9BC8C"/>
+  </g>
+</svg>

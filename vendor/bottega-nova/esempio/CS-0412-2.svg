@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Tazze in gres Nebbia (4 pezzi)">
+  <rect width="800" height="800" fill="#EDE9E1"/>
+  <ellipse cx="400" cy="690" rx="200" ry="20" fill="#1C241F" opacity=".08"/>
+  <g transform="translate(400 410) rotate(-9) scale(2.6) translate(-100 -100)">
+    <path d="M40 74h50v56a18 18 0 0 1-18 18H58a18 18 0 0 1-18-18z" fill="#C9CDC8"/>
+    <path d="M90 88h8a14 14 0 0 1 0 28h-8" fill="none" stroke="#C9CDC8" stroke-width="8"/>
+    <path d="M40 74h50v10H40z" fill="#9EA49F"/>
+    <path d="M104 96h44v46a16 16 0 0 1-16 16h-12a16 16 0 0 1-16-16z" fill="#9EA49F"/>
+    <path d="M148 108h7a11 11 0 0 1 0 22h-7" fill="none" stroke="#9EA49F" stroke-width="7"/>
+    <path d="M104 96h44v8h-44z" fill="#1C241F" opacity=".25"/>
+    <path d="M58 60c0-8 8-8 8-16M72 60c0-8 8-8 8-16" fill="none" stroke="#9EA49F" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </g>
+</svg>
