@@ -5,9 +5,8 @@ Sito portfolio statico, pensato per il telefono, con le demo dei progetti da pro
 - `site/` — la pagina del portfolio (HTML, CSS e un piccolo script per il carosello)
 - `vendor/<nome>/` — le demo già pronte da pubblicare. Il codice delle app è in repository **privati**: qui c'è solo il risultato compilato e compresso
 - `scripts/build.sh` — ricostruisce le demo dai progetti nelle cartelle sorelle (se ci sono) aggiornando `vendor/`, poi assembla tutto in `dist/`
-- `scripts/comprimi.cjs` — comprime JavaScript e CSS delle demo statiche (To-Do, Jammo, Humus Basket), così non si pubblica il sorgente leggibile
+- `scripts/comprimi.cjs` — comprime JavaScript e CSS delle demo statiche (To-Do, Jammo), così non si pubblica il sorgente leggibile
 - `scripts/ottimizza_pip.py` — converte in WebP gli sfondi di Pip
-- `scripts/concept_humus.py` — adatta la copia di Humus Basket a concept non ufficiale (banner, noindex, niente sezioni vuote)
 - `case-studies/` — testi dei casi studio
 
 ## Aggiornare il sito

@@ -63,14 +63,6 @@ if [ -d "$PROGETTI/ecommerce/client" ]; then
   cp -r "$PROGETTI/ecommerce/client/dist-demo/." "$D/"
 fi
 
-if [ -d "$PROGETTI/humus-basket-sito" ]; then
-  echo "→ Humus Basket (concept dimostrativo, compresso)"
-  D=$(nuova humus-basket)
-  ( cd "$PROGETTI/humus-basket-sito" && cp -r *.html assets robots.txt "$D/" )
-  python3 -I "$PORTFOLIO/scripts/concept_humus.py" "$D"
-  comprimi "$D"
-fi
-
 # Nessuna demo deve portarsi dietro le mappe del sorgente
 find "$VENDOR" -name "*.map" -delete
 
