@@ -103,8 +103,8 @@ h1, h2, h3, p { margin: 0; }
 /* Sezioni */
 .sezione { padding-top: clamp(72px, 10vw, 140px); }
 .sezione h2 { font-family: var(--titoli); font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -.02em; line-height: 1.1; }
-.sezione-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
-.sezione-testa p { font-size: 15px; color: var(--testo-3); max-width: 34em; }
+.sezione-testa { display: flex; justify-content: space-between; align-items: last baseline; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
+.sezione-testa p { font-size: 15px; line-height: 1.6; color: var(--testo-3); max-width: 34em; }
 
 /* Lavori: vetrine grandi */
 /* Carosello orizzontale: un lavoro alla volta a tutta larghezza, frecce ai lati */
