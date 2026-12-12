@@ -163,6 +163,8 @@ h1, h2, h3, p { margin: 0; }
 .info h3 { font-family: var(--titoli); font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.02em; line-height: 1.1; }
 .info-testo { display: flex; flex-direction: column; gap: 10px; }
 .info-testo p { font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: var(--testo-2); max-width: 40em; }
+.info-testo .ruolo { color: var(--testo-2); }
+.info-testo .ruolo strong { color: var(--avorio); font-weight: 700; }
 .info-testo .tecnica { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--testo-3); }
 .bottoni { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -208,6 +210,9 @@ h1, h2, h3, p { margin: 0; }
 .invito .btn { background: var(--pesca-ink); border-color: var(--pesca-ink); color: var(--pesca); align-self: flex-start; }
 .invito .btn:hover { color: var(--avorio); }
 .invito-mail { font-size: 15px; font-weight: 500; color: var(--pesca-ink); }
+.invito-link { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; }
+.invito-link a { font-size: 15px; font-weight: 700; color: var(--pesca-ink); text-decoration: underline; text-underline-offset: 4px; }
+.invito-link a:hover { text-decoration-thickness: 2px; }
 
 .piede { padding-top: 40px; padding-bottom: 40px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--testo-3); }
 .piede a { color: var(--testo-3); }
